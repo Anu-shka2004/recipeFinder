@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | RecipeGenie</title>
+    <link rel="stylesheet" href="logIn.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Left Side - Branding -->
+    <section class="branding-section">
+        <div class="branding-logo">RecipeGenie</div>
+        <p class="branding-tagline">Find your perfect recipe in seconds</p>
+        <div style="font-size: 4rem;">🍳</div>
+    </section>
+    
+    <!-- Right Side - Login Form -->
+    <section class="login-section">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Welcome All</h1>
+                <p>Login to access your saved recipes</p>
+            </div>
+            
+            <div class="login-form">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="forgot-password">
+                            <a href="forgot-password.html">Forgot password?</a>
+                        </div>
+                    
+                    <button type="submit">Login</button>
+                    
+                    <div class="divider">or</div>
+                    
+                    <div class="social-login">
+                        <div class="social-btn" title="Login with Google">G</div>
+                        <div class="social-btn" title="Login with Facebook">f</div>
+                        <div class="social-btn" title="Login with Apple">A</div>
+                    </div>
+                </form>
+                
+                <div class="signup-link">
+                    Don't have an account? <a href="signup.html">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Form submission handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Here you would typically validate and send to your backend
+            console.log('Login attempt:', { email, password });
+            
+            // Simulate successful login
+            alert('Login successful! Redirecting...');
+            window.location.href = "home.html"; // Redirect to home after login
+        });
+        
+        // Social login buttons
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert(`Login with ${btn.title} would be implemented here`);
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

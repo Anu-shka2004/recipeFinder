@@ -1,0 +1,652 @@
+:root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #2c3e50;
+            --accent-color: #ff9e43;
+            --light-bg: #f9f9f9;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+.navbar-nav {
+    margin-left: auto;
+}
+.text-orange {
+  color: #e67e00;
+}
+
+.text-brown {
+  color: #4b2e1a;
+}
+
+.navbar-brand span{
+    color:#e67e00 !important;
+}
+
+.search-bar {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px 0 0 25px;
+            outline: none;
+        }
+        
+        .search-bar button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 25px 25px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+.navbar-nav a {
+  margin-left: 10px;
+  margin-right: 10px;
+  text-decoration: none;
+}
+.navbar-nav a:hover{
+    color: var(--primary-color) !important;
+}
+
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .recipe-card {
+            height: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .recipe-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .badge-time {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .badge-difficulty {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .carousel-control-prev, .carousel-control-next {
+            width: 5%;
+        }
+        
+        .services-section {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+            position: relative;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            height: 100%;
+        }
+        
+        .service-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: height 0.3s ease;
+            z-index: -1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-card:hover::after {
+            height: 100%;
+        }
+        
+        .service-card:hover .service-icon {
+            background: white;
+            color: var(--primary-color);
+            transform: rotate(10deg) scale(1.1);
+        }
+        
+        .service-card:hover h3,
+        .service-card:hover p {
+            color: white;
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            font-size: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: all 0.4s ease;
+        }
+        
+        .why-choose-us {
+            padding: 80px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            font-size: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            padding: 60px 0;
+            color: white;
+            margin-top: 60px;
+            border-radius: 10px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background-color: var(--secondary-color);
+            color: #ecf0f1;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+        
+        .footer-heading {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-heading:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            display: block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #34495e;
+            color: #ecf0f1;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .copyright {
+            background-color: #1a252f;
+            color: #7f8c8d;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        .app-badges img {
+            height: 40px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .app-badges img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Search Results Styles */
+        #searchResults {
+            transition: all 0.3s ease;
+        }
+        
+        .view-recipe-btn {
+            transition: all 0.3s;
+        }
+        
+        .view-recipe-btn:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px);
+        }
+        
+        .modal-body img {
+            max-height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .list-group-item {
+            border-left: none;
+            border-right: none;
+        }
+        
+        .list-group-item:first-child {
+            border-top: none;
+        }
+    .cuisine-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .cuisine-section h2 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: relative;
+    display: inline-block;
+    }
+
+    .cuisine-section h2::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 4px;
+    background: linear-gradient(90deg, #e74c3c, #f39c12);
+    bottom: -10px;
+    left: 20%;
+    border-radius: 2px;
+    }
+
+    .region-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    }
+
+        .region-card {
+    position: relative;
+    background-color: white;
+    border-radius: 16px;
+    padding: 25px;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    height: auto;
+    min-height: 360px;
+    }
+
+    .region-card:hover .hidden-content {
+    opacity: 1;
+    transform: translateY(0);
+    }
+
+
+    .region-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .region-card:hover .image-wrapper {
+    transform: scale(0.9);
+    }
+
+    .image-wrapper {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #f8f8f8;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    }
+
+    .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    }
+
+    .region-card:hover .image-wrapper img {
+    transform: scale(1.1);
+    }
+
+    .region-card h3 {
+    font-size: 1.6rem;
+    color: #34495e;
+    margin: 20px 0 0;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    }
+
+    .region-card:hover h3 {
+    color: #e74c3c;
+    }
+
+    .hidden-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    margin-top: 15px;
+    position: static;
+    }
+
+    .hidden-content p {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    }
+
+    .explore-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #e74c3c, #f39c12);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+    }
+        
+
+    /* New Seasonal Spotlight Section */
+        .seasonal-spotlight {
+            padding: 80px 0;
+            background: url('https://images.unsplash.com/photo-1506368249639-73a05d6f6488?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            color: white;
+        }
+        
+        .seasonal-spotlight::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .seasonal-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .seasonal-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .seasonal-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .seasonal-card {
+            background: rgba(245, 243, 243, 0.441);
+            border-radius: 15px;
+            padding: 20px;
+            color: var(--dark-color);
+            transition: all 0.3s;
+        }
+        
+        .seasonal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .seasonal-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .seasonal-card h3 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .chefs-corner {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .chef-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .chef-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .chef-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .chef-info {
+            padding: 20px;
+        }
+        
+        .chef-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .chef-specialty {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .chef-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .chef-social a {
+            color: var(--dark-color);
+            transition: all 0.3s;
+        }
+        
+        .chef-social a:hover {
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 15px;
+            }
+            
+            .search-bar {
+                margin-top: 15px;
+                width: 100%;
+            }
+            
+            .feature-icon, .service-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 25px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        .region-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+    }
+    
+    .region-card {
+        height: 280px;
+        padding: 20px;
+    }
+    
+    .image-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+            }
+

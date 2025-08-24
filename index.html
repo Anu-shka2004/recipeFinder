@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecipeGenie - Find Recipes Instantly</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-orange" href="home.html" style="margin-left: 70px;">Recipe<span>Genie</span></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="navbarSupportedContent">
+                <div class="search-bar mx-auto">
+                    <input id="searchInput" type="text" placeholder="Search recipes...">
+                    <button id="searchBtn" type="submit">🔍</button>
+                </div>
+
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="category.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="recipes.html">Recipes</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="saved.html">Saved</a></li> -->
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="login.html">Login</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="profile.html">Profile</a></li> -->
+                </ul>
+                </div>
+            </div>
+            </nav>
+
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-12">
+                    <h1 class="hero-title">Discover Delicious Recipes</h1>
+                    <p class="hero-subtitle">Find the perfect recipe for any occasion, skill level, or dietary need</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+
+        <div id="recipeCarousel" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicators -->
+            <div class="carousel-indicators" style="margin-bottom: -2rem;">
+                <button type="button" data-bs-target="#recipeCarousel" data-bs-slide-to="0" class="active bg-primary"></button>
+                <button type="button" data-bs-target="#recipeCarousel" data-bs-slide-to="1" class="bg-primary"></button>
+            </div>
+
+            <!-- Slides -->
+            <div class="container my-5">
+                <h2 class="text-center mb-4">Featured Recipes</h2>
+                <div id="recipeCarousel" class="carousel slide" data-bs-ride="carousel">
+                  <div class="carousel-inner" id="carouselContent"></div>
+                </div>
+              </div>
+              
+              <!-- Modal -->
+              <div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="recipeModalLabel"></h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <img id="modalImage" src="" class="img-fluid mb-3" alt="Recipe Image"/>
+                      <h6>Ingredients:</h6>
+                      <ul id="modalIngredients"></ul>
+                      <h6>Instructions:</h6>
+                      <p id="modalInstructions"></p>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#recipeCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#recipeCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Seasonal Spotlight Section -->
+    <section class="seasonal-spotlight">
+        <div class="container seasonal-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="seasonal-title">Summer Seasonal Spotlight</h2>
+                    <p class="seasonal-subtitle">Discover fresh, vibrant recipes perfect for warm weather dining. From light salads to grilled favorites, make the most of summer's bounty.</p>
+                    <button class="btn btn-primary btn-lg">Explore Seasonal Recipes</button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="seasonal-card">
+                                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Summer Salad">
+                                <h3>Watermelon Feta Salad</h3>
+                                <p>Refreshing summer salad with mint and balsamic glaze</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="seasonal-card">
+                                <img src="https://images.unsplash.com/photo-1560717843-df836392b0c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Grilled Corn">
+                                <h3>Grilled Street Corn</h3>
+                                <p>Mexican-style elote with chili powder and lime</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section id="searchResults" class="container my-5" style="display: none;">
+        <h2 class="text-center mb-4">Search Results</h2>
+        <div id="recipeResults" class="row g-4">
+        </div>
+    </section>
+
+
+    <div class="cuisine-section">
+        <h2>Discover Spanish Cuisine</h2>
+        <div class="region-grid">
+
+        <a href="recipes.html" class="region-card">
+            <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format" alt="Andalusian cuisine">
+            </div>
+            <h3>Andalusian</h3>
+            <div>
+            <p>Explore gazpacho, pescaíto frito, and other Andalusian specialties</p>
+            <span class="explore-btn">Explore →</span>
+            </div>
+        </a>
+
+        <a href="recipes.html" class="region-card">
+            <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1607532941433-304659e8198a?w=500&auto=format" alt="Basque cuisine">
+            </div>
+            <h3>Basque</h3>
+            <div >
+            <p>Discover pintxos, bacalao al pil-pil, and Basque culinary traditions</p>
+            <span class="explore-btn">Explore →</span>
+            </div>
+        </a>
+
+        <a href="recipes.html" class="region-card">
+            <div class="image-wrapper">
+            <img src="data:image/jpeg;base64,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" alt="Catalan cuisine">
+            </div>
+            <h3>Catalan</h3>
+            <div >
+            <p>Experience pa amb tomàquet, escalivada, and Catalan flavors</p>
+            <span class="explore-btn">Explore →</span>
+            </div>
+        </a>
+
+        <a href="recipes.html" class="region-card">
+            <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format" alt="Galician cuisine">
+            </div>
+            <h3>Galician</h3>
+            <div>
+            <p>Taste pulpo a la gallega, empanada, and Atlantic coast dishes</p>
+            <span class="explore-btn">Explore →</span>
+            </div>
+        </a>
+
+        <a href="#" class="region-card">
+            <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&auto=format" alt="Canary Islands cuisine">
+            </div>
+            <h3>Canary Islands</h3>
+            <div >
+            <p>Try papas arrugadas, mojo sauces, and volcanic island cuisine</p>
+            <span class="explore-btn">Explore →</span>
+            </div>
+        </a>
+
+        <a href="#" class="region-card">
+            <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=500&auto=format" alt="Spanish Tapas">
+            </div>
+            <h3>Spanish Tapas</h3>
+            <div >
+            <p>Sample patatas bravas, jamón ibérico, and Spain's famous small plates</p>
+            <span class="explore-btn">Explore →</span>
+            </div>
+        </a>
+
+        </div>
+    </div>
+
+
+    <!-- Our Services Section -->
+    <section class="services-section">
+        <div class="container position-relative">
+            <div class="section-header text-center">
+                <h2>Our Services</h2>
+                <p>Discover what makes RecipeGenie the best choice for home cooks and food lovers.</p>
+            </div>
+
+            <div class="row">
+                <!-- Service 1 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI-Powered Recipe Generator</h3>
+                        <p>Get custom recipes based on ingredients you have at home. Our AI suggests creative dishes
+                            you'd never think of!</p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Interactive Cooking Coach</h3>
+                        <p>Step-by-step video guidance with voice control. Ask questions, adjust timers, and get
+                            real-time help as you cook.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Virtual Taste Testing</h3>
+                        <p>Our flavor-matching algorithm predicts how much you'll love a recipe before you even cook it!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Chef's Corner Section -->
+    <section class="chefs-corner">
+        <div class="container">
+            <h2 class="text-center mb-5">Meet Our Featured Chefs</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="chef-card">
+                        <img src="https://www.shutterstock.com/image-photo/young-beautiful-asian-woman-chef-600nw-2317761803.jpg" class="chef-img">
+                        <div class="chef-info">
+                            <h3 class="chef-name">Chef Maria</h3>
+                            <p class="chef-specialty">Mediterranean Cuisine</p>
+                            <p>Bringing authentic flavors from Spain and Italy to your kitchen.</p>
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                                <a href="#"><i class="fas fa-utensils"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="chef-card" >
+                        <img src="https://www.escoffier.edu/wp-content/uploads/2022/03/Smiling-male-chef-with-white-coat-and-hat-768.jpg" class="chef-img">
+                        <div class="chef-info">
+                            <h3 class="chef-name">Chef James</h3>
+                            <p class="chef-specialty">Asian Fusion</p>
+                            <p>Delicious vegan recipes that even meat-lovers will enjoy.</p>
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                                <a href="#"><i class="fas fa-utensils"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="chef-card">
+                        <img src="https://media.istockphoto.com/id/803934008/photo/female-chef-in-kitchen.jpg?s=612x612&w=0&k=20&c=jYq8CNkSAvzu8QwpKY71xQ2HuqKPWqDjBUcj72XtyEU=" class="chef-img">
+                        <div class="chef-info">
+                            <h3 class="chef-name">Chef Sofia</h3>
+                            <p class="chef-specialty">Plant-Based Cooking</p>
+                            <p>Delicious vegan recipes that even meat-lovers will enjoy.</p>
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                                <a href="#"><i class="fas fa-utensils"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="chef-card">
+                        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Chef Maria" class="chef-img">
+                        <div class="chef-info">
+                            <h3 class="chef-name">Chef Antoine</h3>
+                            <p class="chef-specialty">French Pastry</p>
+                            <p>Master the art of French baking with simple step-by-step guides.</p>
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                                <a href="#"><i class="fas fa-utensils"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-outline-primary">View All Chefs</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Why Choose RecipeGenie</h2>
+                <p>We're revolutionizing the way people discover and share recipes. Here's what makes us different.</p>
+            </div>
+
+            <div class="row">
+                <!-- Feature 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Curated Recipe Collection</h3>
+                        <p>Every recipe in our collection is carefully tested and reviewed by our culinary team to
+                            ensure quality and delicious results every time.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Smart Search</h3>
+                        <p>Our advanced search helps you find exactly what you need by ingredients, dietary
+                            restrictions, cook time, and more.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Step-by-Step Guidance</h3>
+                        <p>Interactive cooking mode with timers, step photos, and video tutorials to guide you through
+                            every recipe.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section rounded">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item text-center">
+                                <div class="stat-number">10,000+</div>
+                                <div class="stat-label">Recipes</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item text-center">
+                                <div class="stat-number">2M+</div>
+                                <div class="stat-label">Happy Cooks</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item text-center">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Professional Chefs</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item text-center">
+                                <div class="stat-number">95%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Details Modal -->
+    <div class="modal fade" id="recipeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="recipeModalTitle"></h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="recipeModalImage" src="" class="img-fluid rounded mb-3" alt="">
+                            <h4>Ingredients</h4>
+                            <ul id="recipeModalIngredients" class="list-group mb-3"></ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Instructions</h4>
+                            <p id="recipeModalInstructions"></p>
+                            <h4 class="mt-3">Video</h4>
+                            <div id="recipeModalVideo" class="ratio ratio-16x9 mb-3"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <!-- About Column -->
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-logo">Recipe<span>Genie</span></div>
+                    <p>Discover, cook, and share delicious recipes from around the world. Our mission is to make cooking
+                        accessible and enjoyable for everyone.</p>
+
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#">Home</a>
+                        <a href="#">Recipes</a>
+                        <a href="#">Categories</a>
+                        <a href="#">Popular</a>
+                        <a href="#">Chefs</a>
+                        <a href="#">About Us</a>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Categories</h5>
+                    <div class="footer-links">
+                        <a href="#">Breakfast</a>
+                        <a href="#">Lunch</a>
+                        <a href="#">Dinner</a>
+                        <a href="#">Desserts</a>
+                        <a href="#">Vegetarian</a>
+                        <a href="#">Vegan</a>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-heading">Newsletter</h5>
+                    <p>Subscribe to our newsletter to receive weekly recipe inspiration and cooking tips.</p>
+
+                    <form class="newsletter-form mt-3 mb-4">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+
+                    <h5 class="footer-heading">Get Our App</h5>
+                    <div class="app-badges">
+                        <a href="#"><img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/1200px-Download_on_the_App_Store_Badge.svg.png"
+                                alt="App Store"></a>
+                        <a href="#"><img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/1200px-Google_Play_Store_badge_EN.svg.png"
+                                alt="Google Play"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Section -->
+            <div class="copyright text-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 text-md-start">
+                            &copy; 2023 RecipeGenie. All rights reserved.
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <a href="#" class="text-muted me-3">Privacy Policy</a>
+                            <a href="#" class="text-muted me-3">Terms of Service</a>
+                            <a href="#" class="text-muted">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to RecipeGenie</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #FFF9F0;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .landing {
+            text-align: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: #E67A00;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #5C3A21;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        .roti-animation {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        
+        .dough, .rolled, .cooked {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            transition: all 0.8s ease;
+            opacity: 0;
+        }
+        
+        .dough {
+            width: 120px;
+            height: 120px;
+            background: #F5E0C1;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            animation: fadeInOut 5s infinite;
+        }
+        
+        .rolled {
+            width: 180px;
+            height: 180px;
+            background: #F0D5A8;
+            animation: fadeInOut 5s infinite 1.5s;
+        }
+        
+        .cooked {
+            width: 160px;
+            height: 160px;
+            background: #E8C589;
+            box-shadow: 0 0 25px rgba(230, 122, 0, 0.3);
+            animation: fadeInOut 5s infinite 3s;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            20%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .countdown {
+            width: 100px;
+            height: 3px;
+            background: rgba(92, 58, 33, 0.2);
+            margin: 2rem auto;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .countdown-progress {
+            height: 100%;
+            width: 0%;
+            background: #E67A00;
+            border-radius: 3px;
+            animation: fillCountdown 5s linear forwards;
+        }
+        
+        @keyframes fillCountdown {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .redirect-text {
+            font-size: 0.9rem;
+            color: #5C3A21;
+            opacity: 0.7;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="landing">
+        <h1 class="logo">RecipeGenie</h1>
+        <p class="tagline">Find Your Perfect Recipe in Seconds</p>
+        
+        <div class="roti-animation">
+            <div class="dough"></div>
+            <div class="rolled"></div>
+            <div class="cooked"></div>
+        </div>
+        
+        <div class="countdown">
+            <div class="countdown-progress"></div>
+        </div>
+        
+        <p class="redirect-text">Taking you to recipes...</p>
+    </div>
+    
+    <script>
+        // Always show landing page first
+        if (!sessionStorage.getItem('landingShown')) {
+            sessionStorage.setItem('landingShown', 'true');
+            
+            // Auto-redirect after 5 seconds
+            setTimeout(() => {
+                document.querySelector('.landing').style.opacity = '0';
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 800);
+            }, 5000);
+        } else {
+            // If landing was already shown, redirect immediately
+            window.location.href = "landingPage.html";
+        }
+    </script>
+</body>
+</html>

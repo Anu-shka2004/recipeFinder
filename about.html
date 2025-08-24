@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | RecipeRadar</title>
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-orange" href="home.html" style="margin-left: 70px;">Recipe<span>Genie</span></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="navbarSupportedContent">
+                <div class="search-bar mx-auto">
+                    <input id="searchInput" type="text" placeholder="Search recipes...">
+                    <button id="searchBtn" type="submit">🔍</button>
+                </div>
+
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="category.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="recipes.html">Recipes</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="saved.html">Saved</a></li> -->
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="login.html">Login</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link fw-semibold text-brown" href="profile.html">Profile</a></li> -->
+                </ul>
+                </div>
+            </div>
+            </nav>
+
+    
+    <!-- About Page Content -->
+    <section class="about-header">
+        <h1>Our Recipe for Success</h1>
+        <p>Discover the story behind RecipeGenie</p>
+    </section>
+    
+    <div class="about-content">
+        <section class="mission-section">
+            <h2>Our Mission</h2>
+            <p>At RecipeGenie, we believe everyone should have access to delicious, easy-to-make recipes tailored to their tastes and dietary needs. Founded in 2023, our platform helps home cooks and food enthusiasts discover new recipes, save favorites, and get personalized recommendations.</p>
+            <p>We're on a mission to simplify meal planning and inspire culinary creativity in kitchens around the world.</p>
+        </section>
+        
+        <section class="team-section">
+            <h2>Meet Our Team</h2>
+            <p>The passionate foodies and tech enthusiasts behind RecipeGenie:</p>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Team member">
+                    <div class="member-info">
+                        <h3>Sarah Chen</h3>
+                        <p>Founder & CEO</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team member">
+                    <div class="member-info">
+                        <h3>Michael Rodriguez</h3>
+                        <p>Head Chef</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Team member">
+                    <div class="member-info">
+                        <h3>Priya Patel</h3>
+                        <p>Lead Developer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="features-section">
+            <h2>Why Choose RecipeGenie?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><span class="feature-icon">🔍</span> Smart Search</h3>
+                    <p>Find recipes by ingredients, dietary restrictions, or cooking time with our powerful search engine.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><span class="feature-icon">❤️</span> Personalized Saves</h3>
+                    <p>Create your own digital cookbook by saving favorite recipes to your profile.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><span class="feature-icon">🌎</span> Global Cuisines</h3>
+                    <p>Explore thousands of recipes from cuisines around the world.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+        </div>
+        <p>&copy; 2023 RecipeGenie. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Search functionality (consistent with home page)
+        document.querySelector('.search-bar button').addEventListener('click', () => {
+            const query = document.querySelector('.search-bar input').value;
+            alert(`Searching for: ${query}`); // Replace with actual search logic
+        });
+
+        document.querySelector('.search-bar input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-bar button').click();
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
